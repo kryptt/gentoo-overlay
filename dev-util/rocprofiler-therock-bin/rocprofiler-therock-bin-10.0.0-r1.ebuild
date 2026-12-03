@@ -59,6 +59,9 @@ COMPONENTS=(
 	"./bin/rocprofv3"
 	"./bin/rocprofv3-avail"
 	"./lib/libhsa-amd-aqlprofile64.so*"
+	# NEEDED by lib/rocprofiler-sdk/librocprofiler-sdk-tool.so (RUNPATH
+	# $ORIGIN/..), which rocprofv3 preloads into every profiled process.
+	"./lib/librocprof-trace-decoder.so*"
 	"./lib/librocprofiler-sdk*.so*"
 	"./lib/python3/site-packages"
 	"./lib/python3.1[123]/site-packages"
