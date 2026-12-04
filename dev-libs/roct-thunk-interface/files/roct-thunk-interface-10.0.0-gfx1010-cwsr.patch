@@ -1,0 +1,39 @@
+--- a/src/queues.c
++++ b/src/queues.c
+@@ -170,9 +170,22 @@
+ 
+ 	if (gfxv < GFX_VERSION_NAVI10)
+ 		wave_num = MIN(cu_num * 40, node->NumShaderBanks / node->NumArrays * 512);
+-	else
+-		wave_num = cu_num * node->NumSIMDPerCU * node->MaxWavesPerSIMD;
++	else if (gfxv < GFX_VERSION_GFX1250)
++		wave_num = cu_num * 32;
++	else if (gfxv <= GFX_VERSION_GFX1251)
++		wave_num = cu_num * 64;
+ 
++	/*
++	 * Must match kfd_queue_ctx_save_restore_size() in the kernel exactly.
++	 * KFD derives debug_memory_size from this wave count and
++	 * kfd_queue_buffer_get() rejects a queue whose ctx_save_restore BO
++	 * mapping is not exactly (cwsr_size + debug_memory_size) * num_xcc:
++	 * a larger userspace allocation is not tolerated either.  Deriving it
++	 * from NumSIMDPerCU * MaxWavesPerSIMD disagreed on Navi10, where KFD
++	 * reports 20 waves per SIMD but sizes the debug area for 32 per CU,
++	 * so queue creation failed with EINVAL (HSA_STATUS_ERROR_OUT_OF_RESOURCES).
++	 */
++
+ 	assert(wave_num);
+ 
+ 	return wave_num;
+--- a/src/libhsakmt.h
++++ b/src/libhsakmt.h
+@@ -194,7 +194,8 @@
+ 	GFX_VERSION_GFX1151		= 0x0B0501,
+ 	GFX_VERSION_GFX1200		= 0x0C0000,
+ 	GFX_VERSION_GFX1201		= 0x0C0001,
+-	GFX_VERSION_GFX1250		= 0x0C0500
++	GFX_VERSION_GFX1250		= 0x0C0500,
++	GFX_VERSION_GFX1251		= 0x0C0501
+ };
+ 
+ struct hsa_gfxip_table {
