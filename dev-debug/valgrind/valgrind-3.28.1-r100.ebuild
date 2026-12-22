@@ -11,8 +11,8 @@ EAPI=8
 # Also check the ${PV}_STABLE branch upstream for backports.
 
 # AVX-512 support: Intel's patch from https://bugs.kde.org/show_bug.cgi?id=383010
-# forward-ported to 3.28.0, plus Ice Lake helpers (VNNI, IFMA, VBMI, BITALG),
-# EVEX VAES and several fixes. Source: files/valgrind-3.28.0-avx512.patch.xz
+# forward-ported to 3.28.1, plus Ice Lake helpers (VNNI, IFMA, VBMI, BITALG),
+# EVEX VAES and several fixes. Source: files/valgrind-3.28.1-avx512.patch.xz
 inherit autotools dot-a flag-o-matic toolchain-funcs multilib pax-utils
 
 DESCRIPTION="An open-source memory debugger for GNU/Linux"
@@ -122,6 +122,7 @@ src_prepare() {
 
 src_configure() {
 	local myconf=(
+		--with-gdbinit-dir="${EPREFIX}"/etc/gdbinit.d
 		--with-gdbscripts-dir="${EPREFIX}"/usr/share/gdb/auto-load
 	)
 
@@ -151,15 +152,15 @@ src_configure() {
 	filter-lto
 
 	if use amd64 || use ppc64; then
-		! has_multilib_profile && myconf+=("--enable-only64bit")
+		! has_multilib_profile && myconf+=( --enable-only64bit )
 	fi
 
 	# Force bitness on darwin, bug #306467
-	use x64-macos && myconf+=("--enable-only64bit")
+	use x64-macos && myconf+=( --enable-only64bit )
 
 	# Don't use mpicc unless the user asked for it (bug #258832)
 	if ! use mpi; then
-		myconf+=("--without-mpicc")
+		myconf+=( --without-mpicc )
 	fi
 
 	econf "${myconf[@]}"
