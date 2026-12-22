@@ -18,7 +18,7 @@ EAPI=8
 #
 # BLOCKER: because the `nightly` release deletes old assets as it rolls, the
 # SRC_URI below WILL 404 within days of publication. This exact wheel
-# (21.0.0.2026070801+4fb2354f) is the version pinned by mlir-aie v1.3.4's
+# (22.0.0.2026120415+f09f544d) is the version pinned by mlir-aie v1.5.0's
 # utils/peano-requirements.txt (the CI-tested pairing). RESTRICT=mirror is set;
 # fetch the wheel while it is live, or host it on a local distfiles mirror.
 # TODO: mirror pinned Peano wheels to registry.hr-home.xyz / a distfiles server.
@@ -26,10 +26,10 @@ EAPI=8
 DESCRIPTION="AMD/Xilinx Peano: LLVM/clang/lld fork with the AI Engine (AIE) backend"
 HOMEPAGE="https://github.com/Xilinx/llvm-aie"
 
-# Build metadata hash from the wheel version (21.0.0.2026070801+<PEANO_HASH>).
+# Build metadata hash from the wheel version (22.0.0.2026120415+<PEANO_HASH>).
 # Gentoo PV cannot contain '+', so the hash lives here and PV holds the
 # LLVM-base.datestamp only.
-PEANO_HASH="4fb2354f"
+PEANO_HASH="f09f544d"
 MY_PV="${PV}+${PEANO_HASH}"
 WHEEL_PLATFORM="manylinux_2_27_x86_64.manylinux_2_28_x86_64"
 WHEEL="llvm_aie-${MY_PV}-py3-none-${WHEEL_PLATFORM}.whl"

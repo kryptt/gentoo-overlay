@@ -16,14 +16,14 @@ EAPI=8
 # (which would require checking out the pinned llvm/llvm-project commit
 # 068c6c5c0c8a0555036a2ff09a99f486548e6e8d and a full MLIR build).
 #
-# Version pin contract (from utils/peano-requirements.txt @ v1.3.4):
-#   mlir-aie 1.3.4  <=>  llvm-aie (Peano) 21.0.0.2026070801+4fb2354f
+# Version pin contract (from utils/peano-requirements.txt @ v1.5.0):
+#   mlir-aie 1.5.0  <=>  llvm-aie (Peano) 22.0.0.2026120415+f09f544d
 # Bump the two together, mirroring upstream's `update-peano` CI workflow.
 #
-# Manifest: the three cpXXX wheels are ~232 MB each and are generated from the
-# durable v1.3.4 release assets (unlike the Peano `nightly` release, these are
+# Manifest: the three cpXXX wheels are ~266 MB each and are generated from the
+# durable v1.5.0 release assets (unlike the Peano `nightly` release, these are
 # NOT overwritten). Regenerate with:
-#   DISTDIR=<dir> ebuild mlir-aie-1.3.4.ebuild manifest
+#   DISTDIR=<dir> ebuild mlir-aie-1.5.0.ebuild manifest
 # Layout note (validated 2026-07-11 against the real cp314 wheel): the wheel
 # has NO PEP 427 .data/ dir — its top level is `mlir_aie/` (bin/, include/,
 # lib/, python/, {aie,runtime}_lib/), `mlir_aie.libs/`, the dist-info, and a
@@ -72,7 +72,7 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 # overlay, then add it to the cond-dep below.
 RDEPEND="
 	${PYTHON_DEPS}
-	~dev-util/llvm-aie-21.0.0.2026070801
+	~dev-util/llvm-aie-22.0.0.2026120415
 	dev-util/xrt
 	$(python_gen_cond_dep '
 		dev-python/numpy[${PYTHON_USEDEP}]
