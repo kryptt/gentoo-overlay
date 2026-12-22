@@ -15,9 +15,8 @@ KEYWORDS="~amd64"
 
 # Upstream ships only a Debian package; the rules file is all there is.
 # Same name and priority dh_installudev gives it on Debian/Ubuntu.
-# These cover the raw USB device (WebUSB/DFU flashing). The hub's serial node
-# (/dev/ttyACM*, used by the SPIKE web app over Web Serial) is not covered:
-# the user needs the dialout group for that.
+# Covers USB (WebUSB/DFU flashing), hidraw (EV3 WebHID), and CDC-ACM serial
+# (/dev/ttyACM*, Web Serial), plus marks them ID_MM_DEVICE_IGNORE.
 src_install() {
 	udev_newrules debian/${PN}.pbrick.udev 60-pbrick.rules
 	dodoc README.md
