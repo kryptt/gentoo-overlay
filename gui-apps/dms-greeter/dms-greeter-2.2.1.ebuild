@@ -29,7 +29,7 @@ RDEPEND="
 	gui-apps/quickshell
 	gui-libs/greetd
 "
-BDEPEND=">=dev-lang/go-1.27"
+BDEPEND=">=dev-lang/go-1.27.3"
 
 # Go binary, built with -s -w by upstream's Makefile.
 QA_PRESTRIPPED="usr/bin/dms-greeter"
