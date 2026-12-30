@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>rhansen@rhansen.org</email>
+		<name>Richard Hansen</name>
+	</maintainer>
+	<longdescription>
+		Dux Icons is a freedesktop icon theme generator driven by Material
+		colors. Dux Shell runs its Go package in-process to repaint the
+		theme on wallpaper or theme changes; the CLI is useful standalone.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">duxlabs-dev/dux-icons</remote-id>
+	</upstream>
+</pkgmetadata>

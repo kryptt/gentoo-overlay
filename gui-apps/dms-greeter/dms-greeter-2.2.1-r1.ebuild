@@ -12,7 +12,8 @@ inherit shell-completion tmpfiles
 #
 # The release tarball carries the dux-qml-common submodule and vendored Go
 # modules, so the build is fully offline. The Quickshell UI is embedded into
-# the binary via the `withshell` build tag.
+# the binary via the `withshell` build tag, and the shell runtime is loaded
+# from the installed dux-qt-runtime library.
 
 DESCRIPTION="greetd greeter with the Dux Shell lock-screen look"
 HOMEPAGE="https://github.com/duxlabs-dev/dux-greeter"
@@ -26,7 +27,7 @@ KEYWORDS="~amd64"
 # Older dux-shell installs /usr/bin/dms-greeter itself.
 RDEPEND="
 	!<dux-desktop/dux-shell-2.0.0
-	gui-apps/quickshell
+	gui-libs/dux-qt-runtime
 	gui-libs/greetd
 "
 BDEPEND=">=dev-lang/go-1.27.3"
@@ -36,7 +37,7 @@ QA_PRESTRIPPED="usr/bin/dms-greeter"
 
 src_compile() {
 	export GOFLAGS="-mod=vendor" GOCACHE="${T}/go-cache" GOTOOLCHAIN=local
-	emake -C core build VERSION="${PV}" COMMIT=release
+	emake -C core build VERSION="${PV}" COMMIT=release QTRUNTIME=0
 	local c
 	for c in bash zsh fish; do
 		core/bin/dms-greeter completion ${c} > dms-greeter.${c} || die

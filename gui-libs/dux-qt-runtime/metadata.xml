@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>rhansen@rhansen.org</email>
+		<name>Richard Hansen</name>
+	</maintainer>
+	<longdescription>
+		dux-qt-runtime packages the Quickshell QML runtime as a shared
+		library with a C entry point. Dux Shell, Dux Greeter, Dux Calendar,
+		Dux Files and Dux Edit load it at runtime instead of embedding a
+		private Quickshell copy.
+	</longdescription>
+	<use>
+		<flag name="bluetooth">Enable Bluetooth service integration</flag>
+		<flag name="crash-handler">Enable crash handling using <pkg>dev-cpp/cpptrace</pkg></flag>
+		<flag name="greetd">Enable <pkg>gui-libs/greetd</pkg> integration</flag>
+		<flag name="hyprland">Enable Hyprland specific integrations</flag>
+		<flag name="i3">Enable i3 and Sway specific features</flag>
+		<flag name="jemalloc">Use <pkg>dev-libs/jemalloc</pkg> as the allocator</flag>
+		<flag name="layer-shell">Enable wlroots layer-shell integration</flag>
+		<flag name="mpris">Enable MPRIS media player integration</flag>
+		<flag name="networkmanager">Enable NetworkManager integration</flag>
+		<flag name="notifications">Enable notification service integration</flag>
+		<flag name="pam">Enable PAM authentication support</flag>
+		<flag name="pipewire">Enable viewing and management of PipeWire nodes</flag>
+		<flag name="policykit">Enable polkit service integration</flag>
+		<flag name="render-control">Enable opt-in render control with partial damage reporting</flag>
+		<flag name="screencopy">Enable capturable video streams from monitors and toplevels</flag>
+		<flag name="session-lock">Enable session lock support</flag>
+		<flag name="sockets">Enable Unix socket clients and servers</flag>
+		<flag name="toplevel-management">Enable foreign toplevel management</flag>
+		<flag name="tray">Enable system tray support</flag>
+		<flag name="upower">Enable UPower integration</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">duxlabs-dev/dux-qt-runtime</remote-id>
+	</upstream>
+</pkgmetadata>

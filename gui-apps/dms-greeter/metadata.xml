@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>rhansen@rhansen.org</email>
+		<name>Richard Hansen</name>
+	</maintainer>
+	<longdescription>
+		Standalone greetd greeter with the Dux Shell look, split out of
+		dux-desktop/dux-shell at 2.0.0. The Quickshell UI is embedded in the
+		Go binary and rendered through gui-libs/dux-qt-runtime.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">duxlabs-dev/dux-greeter</remote-id>
+	</upstream>
+</pkgmetadata>

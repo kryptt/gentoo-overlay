@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>pastalian46@gmail.com</email>
+		<name>Takuya Wakazono</name>
+	</maintainer>
+	<use>
+		<flag name="dinit">Enable dinit user session integration</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">niri-wm/niri</remote-id>
+	</upstream>
+</pkgmetadata>

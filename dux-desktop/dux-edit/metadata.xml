@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>rhansen@rhansen.org</email>
+		<name>Richard Hansen</name>
+	</maintainer>
+	<longdescription>
+		Dux Edit is a text and document editor for the Dux desktop with
+		tabs, Markdown preview, syntax highlighting, spell checking and
+		privileged saves through polkit.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">duxlabs-dev/dux-edit</remote-id>
+	</upstream>
+</pkgmetadata>
